@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'auth/login_page.dart';
+
 const _ink = Color(0xFF172B25);
 const _green = Color(0xFF27745B);
 const _muted = Color(0xFF75817B);
@@ -37,13 +39,29 @@ class ShoppingPricePerUnitApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: _green),
         scaffoldBackgroundColor: _canvas,
       ),
-      home: const ComparisonHomePage(),
+      home: LoginPage(
+        onAuthenticated: (context, accessToken, email) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  ComparisonHomePage(accessToken: accessToken, email: email),
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
 class ComparisonHomePage extends StatefulWidget {
-  const ComparisonHomePage({super.key});
+  const ComparisonHomePage({
+    super.key,
+    required this.accessToken,
+    required this.email,
+  });
+
+  final String accessToken;
+  final String email;
 
   @override
   State<ComparisonHomePage> createState() => _ComparisonHomePageState();
@@ -162,6 +180,15 @@ class _ComparisonHomePageState extends State<ComparisonHomePage> {
                 ],
               ),
               const SizedBox(height: 34),
+              Text(
+                'Signed in as ${widget.email}',
+                style: const TextStyle(
+                  color: _muted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 16),
               const Text(
                 'SHOP WITH CONFIDENCE',
                 style: TextStyle(

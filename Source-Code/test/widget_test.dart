@@ -15,7 +15,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const ShoppingPricePerUnitApp());
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ComparisonHomePage(
+          accessToken: 'test-token',
+          email: 'test@example.com',
+        ),
+      ),
+    );
     await _fillPackage(tester, 'PACKAGE A', price: '4', quantity: '500');
     await _fillPackage(tester, 'PACKAGE B', price: '6', quantity: '1');
 
@@ -39,7 +46,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const ShoppingPricePerUnitApp());
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ComparisonHomePage(
+          accessToken: 'test-token',
+          email: 'test@example.com',
+        ),
+      ),
+    );
     await tester.tap(find.text('Compare unit prices'));
     await tester.pumpAndSettle();
     expect(find.textContaining('greater than zero'), findsOneWidget);
